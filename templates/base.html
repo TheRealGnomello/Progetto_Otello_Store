@@ -15,11 +15,13 @@
 
 <body>
 <header class="py-3">
+
     <nav class="navbar navbar-expand-xl navbar-dark bg-success">
         <div class="container-fluid">
             <div>
                 <a href="#!">
-                 <div><img src="{% static 'images/LogoV2.jpg' %}" class="img-fluid rounded-pill" alt="Logo Otello Store"></div>
+                    <div><img src="{% static 'images/LogoV2.jpg' %}" class="img-fluid rounded-pill"
+                              alt="Logo Otello Store"></div>
                 </a>
             </div>
 
@@ -28,17 +30,26 @@
                 <ul class="navbar-nav me-auto mb-2 mb-xl-0">
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="#">Home</a>
+
                     </li>
+                   <span class="ms-auto fs-3 text-white">🐾 🐾 🐾</span>
+
+
                 </ul>
+
+                <div class="justify-content-center align-items-center"><h1>Benvenuti all'Otello Store!🐾</h1></div>
+
 
                 <form class="d-flex">
                     <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
                     <button class="btn btn-outline-light" type="submit">Search</button>
                 </form>
             </div>
+
         </div>
     </nav>
 </header>
+
 <main>
     <div class="container">
         {% block content %}
