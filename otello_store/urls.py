@@ -4,6 +4,5 @@ from .views import ItemCreateView
 
 urlpatterns = [
     path('', HomePageView.as_view(), name='home'),
-    path('prova', ItemCreateView.as_view(), name='homeProva'),
-
+    path('aggiungi-prodotto/', ItemCreateView.as_view(), name='crea_prodotto'),
 ]
