@@ -1,8 +1,5 @@
-from django.http import HttpResponse
-from django.views.generic import TemplateView
+from django.views.generic import  ListView
 from django.views.generic.edit import CreateView
-
-from otello_store.models import Categoria
 from otello_store.models import Prodotto
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -20,5 +17,7 @@ class ItemCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
         return self.request.user.is_staff
 
 
-class HomePageView(TemplateView):
+class HomePageView(ListView):
+    model = Prodotto
     template_name = 'home.html'
+    context_object_name = 'prodotti'
