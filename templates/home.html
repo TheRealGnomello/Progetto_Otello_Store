@@ -1,2 +1,33 @@
 {% extends "base.html" %}
+{% block content %}
+<h2 class="mt-4 mb-4">I nostri Prodotti</h2>
 
+<div class="row">
+    {% for prodotto in prodotti %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if prodotto.immagine %}
+            <img src="{{ prodotto.immagine.url }}" class="card-img-top" alt="{{ prodotto.nome }}"
+                 style="height: 250px; object-fit: cover;">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ prodotto.nome }}</h5>
+                <p class="card-text text-muted">{{ prodotto.descrizione|truncatewords:15 }}</p>
+                <h4 class="text-success fw-bold">€ {{ prodotto.prezzo }}</h4>
+            </div>
+
+            <div class="card-footer bg-white border-top-0">
+                <a href="#" class="btn btn-outline-primary w-100">Dettagli</a>
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+    <div class="col-12 text-center mt-5">
+        <h4 class="text-muted">Il catalogo è ancora vuoto.</h4>
+        <p>Effettua il login come Store Manager per inserire i primi articoli.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock content %}
