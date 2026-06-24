@@ -1,8 +1,9 @@
 from django.urls import path
-from .views import HomePageView
+from .views import HomePageView, ItemDetailView
 from .views import ItemCreateView
 
 urlpatterns = [
     path('', HomePageView.as_view(), name='home'),
     path('aggiungi-prodotto/', ItemCreateView.as_view(), name='crea_prodotto'),
+    path('dettagli-prodotto/<int:pk>/', ItemDetailView.as_view(), name='dettagli_prodotto'),
 ]
