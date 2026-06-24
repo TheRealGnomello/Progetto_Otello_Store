@@ -44,5 +44,13 @@ class CustomUser(AbstractUser):
     email = models.EmailField('email address', unique=True)
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
-
     objects = CustomUserManager()
+
+    @property
+    def nome_visualizzato(self):
+        nome = self.email.split('@')[0].split('.')[0]
+        return nome.capitalize()
+
+
+
+
