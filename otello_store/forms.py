@@ -12,3 +12,9 @@ class CustomUserChangeForm(UserChangeForm):
     class Meta:
         model = CustomUser
         fields = ("email", "is_staff", "is_superuser")
+
+
+class ClienteSignUpForm(UserCreationForm):
+    class Meta:
+        model = CustomUser
+        fields = ("email",)
