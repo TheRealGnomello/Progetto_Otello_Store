@@ -49,28 +49,28 @@
                 <div class="d-flex align-items-center ms-auto">
 
                     <form class="d-flex" method="GET" action="{% url 'home' %}">
-                        <input class="form-control me-2" type="search" placeholder="Cerca un prodotto..." aria-label="Search" name="q">
+                        <input class="form-control me-2" type="search" placeholder="Cerca un prodotto..."
+                               aria-label="Search" name="q">
                         <button class="btn btn-outline-light" type="submit">Cerca</button>
                     </form>
 
                     {% if user.is_authenticated %}
 
-                        {% if perms.otello_store.add_prodotto %}
-                            <span class="mx-4 fw-bold text-danger fs-5">Benvenuto {{ user.nome_visualizzato }}!</span>
-                        {% else %}
-                            <span class="mx-4 fw-bold text-info fs-5">Benvenuto {{ user.nome_visualizzato }}!</span>
-                        {% endif %}
+                    {% if perms.otello_store.add_prodotto %}
+                    <span class="mx-4 fw-bold text-danger fs-5">Benvenuto {{ user.nome_visualizzato }}!</span>
+                    {% else %}
+                    <span class="mx-4 fw-bold text-info fs-5">Benvenuto {{ user.nome_visualizzato }}!</span>
+                    {% endif %}
 
-                        <form method="post" action="{% url 'logout' %}" class="d-inline m-0">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
-                        </form>
+                    <form method="post" action="{% url 'logout' %}" class="d-inline m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+                    </form>
 
                     {% else %}
-                        <div class="ms-4">
-                            <a href="{% url 'login' %}" class="btn btn-outline-light me-2">Accedi</a>
-                            <a href="#" class="btn btn-warning">Registrati</a>
-                        </div>
+                    <div class="ms-4">
+                        <a href="{% url 'login' %}" class="btn btn-outline-light me-2">Accedi</a>
+                        <a href="{% url 'registrazione' %}" class="btn btn-warning">Registrati</a></div>
                     {% endif %}
 
                 </div>
