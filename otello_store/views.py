@@ -3,6 +3,7 @@ from django.views.generic.edit import CreateView
 from otello_store.models import Prodotto
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from .forms import ClienteSignUpForm
 
 
 # Create your views here.
@@ -33,3 +34,7 @@ class ItemDetailView(DetailView):
     model = Prodotto
     template_name = 'prodotto.html'
     context_object_name = 'prodotto'
+class SignUpView(CreateView):
+    form_class = ClienteSignUpForm
+    success_url = reverse_lazy('login')
+    template_name = 'SubscribePage.html'
