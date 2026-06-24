@@ -44,9 +44,10 @@
                 <div class="justify-content-center align-items-center"><h1>Benvenuti all'Otello Store!🐾</h1></div>
 
 
-                <form class="d-flex">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                    <button class="btn btn-outline-light" type="submit">Search</button>
+                <form class="d-flex" method="GET" action="{% url 'home' %}">
+                    <input class="form-control me-2" type="search" placeholder="Cerca un prodotto..."
+                           aria-label="Search" name="q">
+                    <button class="btn btn-outline-light" type="submit">Cerca</button>
                 </form>
             </div>
 

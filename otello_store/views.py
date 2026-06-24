@@ -22,6 +22,13 @@ class HomePageView(ListView):
     template_name = 'home.html'
     context_object_name = 'prodotti'
 
+    def get_queryset(self):
+        query = self.request.GET.get('q')
+        if query:
+            return Prodotto.objects.filter(nome__icontains=query)
+        return Prodotto.objects.all()
+
+
 class ItemDetailView(DetailView):
     model = Prodotto
     template_name = 'prodotto.html'
