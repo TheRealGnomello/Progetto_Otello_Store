@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %} Carrello | Otello Store{% endblock title %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-12">
+        <h2 class="mb-4">Il Tuo Carrello </h2>
+
+        {% if carrello.elementi.all %}
+
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table table-hover align-middle mb-0 bg-white">
+                    <thead class="table-success text-dark">
+                        <tr>
+                            <th>Prodotto</th>
+                            <th>Prezzo Unitario</th>
+                            <th>Quantità</th>
+                            <th>Subtotale</th>
+                            <th class="text-center">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for elemento in carrello.elementi.all %}
+                        <tr>
+                            <td class="fw-bold">{{ elemento.prodotto.nome }}</td>
+                            <td>€ {{ elemento.prodotto.prezzo }}</td>
+                            <td>{{ elemento.quantita }}</td>
+                            <td class="fw-bold text-success">€ {{ elemento.get_prezzo_totale_parziale }}</td>
+                            <td class="text-center">
+                                <a href="{% url 'rimuovi_dal_carrello' elemento.id %}" class="btn btn-outline-danger btn-sm">
+                                    Rimuovi
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary">Continua lo shopping</a>
+                <button class="btn btn-success btn-lg fw-bold">Procedi all'Acquisto</button>
+            </div>
+
+        {% else %}
+            <div class="alert alert-warning text-center p-5 shadow-sm" role="alert">
+                <h4 class="alert-heading fw-bold">Il tuo carrello è vuoto!</h4>
+                <p class="mb-4">Non hai ancora aggiunto nessun prodotto. Scopri il nostro catalogo!</p>
+                <a href="{% url 'home' %}" class="btn btn-warning btn-lg fw-bold">Torna allo Shop</a>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock content %}
