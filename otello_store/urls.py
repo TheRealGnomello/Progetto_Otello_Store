@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from .views import HomePageView, ItemDetailView, ItemUpdateView, ItemDeleteView
 from .views import ItemCreateView
 from .views import SignUpView
@@ -14,4 +14,5 @@ urlpatterns = [
     path('registrazione/', SignUpView.as_view(), name='registrazione'),
     path('modifica-prodotto/<int:pk>/', ItemUpdateView.as_view(), name='modificare_prodotto'),
     path('elimina-prodotto/<int:pk>/', ItemDeleteView.as_view(), name='eliminare_prodotto'),
+    path('carrello/', include('carrello.urls')),
 ]
