@@ -1,5 +1,5 @@
 from django.views.generic import ListView, DetailView
-from django.views.generic.edit import CreateView
+from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from otello_store.models import Prodotto
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -34,7 +34,28 @@ class ItemDetailView(DetailView):
     model = Prodotto
     template_name = 'prodotto.html'
     context_object_name = 'prodotto'
+
+
 class SignUpView(CreateView):
     form_class = ClienteSignUpForm
     success_url = reverse_lazy('login')
     template_name = 'SubscribePage.html'
+
+
+class ItemUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Prodotto
+    template_name = 'Updateprodotto.html'
+    fields = '__all__'
+    success_url = reverse_lazy('home')
+
+    def test_func(self):
+        return self.request.user.is_staff
+
+
+class ItemDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Prodotto
+    template_name = 'Deleteprodotto.html'
+    success_url = reverse_lazy('home')
+
+    def test_func(self):
+        return self.request.user.is_staff
