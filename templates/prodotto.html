@@ -6,11 +6,11 @@
 <div class="row mt-5 mb-5">
     <div class="col-md-6">
         {% if prodotto.immagine %}
-            <img src="{{ prodotto.immagine.url }}" class="img-fluid rounded shadow" alt="{{ prodotto.nome }}">
+        <img src="{{ prodotto.immagine.url }}" class="img-fluid rounded shadow" alt="{{ prodotto.nome }}">
         {% else %}
-            <div class="bg-light d-flex justify-content-center align-items-center rounded shadow" style="height: 400px;">
-                <span class="text-muted">Nessuna foto disponibile</span>
-            </div>
+        <div class="bg-light d-flex justify-content-center align-items-center rounded shadow" style="height: 400px;">
+            <span class="text-muted">Nessuna foto disponibile</span>
+        </div>
         {% endif %}
     </div>
 
@@ -18,17 +18,27 @@
         <span class="badge bg-success mb-2">{{ prodotto.categoria }}</span>
         <h1 class="display-5 fw-bold">{{ prodotto.nome }}</h1>
         <h2 class="text-success fw-bold mt-3">€ {{ prodotto.prezzo }}</h2>
-        
+
         <hr>
-        
+
         <h5 class="mt-4">Descrizione:</h5>
         <p class="lead">{{ prodotto.descrizione }}</p>
 
         <!-- Bottoni di azione -->
         <div class="d-grid gap-2 mt-5">
-            <button class="btn btn-warning btn-lg fw-bold" type="button">Aggiungi al Carrello</button>
+            <a href="{% url 'aggiungi_al_carrello' prodotto.id %}" class="btn btn-warning btn-lg fw-bold shadow">
+                🛒 Aggiungi al Carrello
+            </a>
+
             <a href="{% url 'home' %}" class="btn btn-outline-secondary">Torna alla Vetrina</a>
         </div>
+
+        {% if user.is_staff %}
+        <div class="d-flex justify-content-between mt-3">
+            <a href="{% url 'modificare_prodotto' prodotto.pk %}" class="btn btn-warning btn-sm w-100 me-2">Modifica</a>
+            <a href="{% url 'eliminare_prodotto' prodotto.pk %}" class="btn btn-danger btn-sm w-100">Elimina</a>
+        </div>
+        {% endif %}
     </div>
 </div>
 {% endblock content %}
