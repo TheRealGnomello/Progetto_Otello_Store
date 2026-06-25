@@ -61,7 +61,9 @@
                     {% else %}
                     <span class="mx-4 fw-bold text-info fs-5">Benvenuto {{ user.nome_visualizzato }}!</span>
                     {% endif %}
-
+                    <a href="{% url 'storico_ordini' %}" class="btn btn-outline-light fw-bold me-2 shadow-sm">
+                        I Miei Ordini
+                    </a>
                     <a href="{% url 'dettaglio_carrello' %}" class="btn btn-warning text-dark fw-bold me-3 shadow-sm">
                         🛒 Carrello
                     </a>

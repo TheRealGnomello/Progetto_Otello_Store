@@ -58,3 +58,8 @@ def procedi_acquisto(request):
     elementi.delete()
 
     return render(request, 'acquisto_completato.html', {'ordine': nuovo_ordine})
+
+@login_required
+def storico_ordini(request):
+    ordini = Ordine.objects.filter(utente=request.user).order_by('-data_creazione')
+    return render(request, 'storico_ordini.html', {'ordini': ordini})

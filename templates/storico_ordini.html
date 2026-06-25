@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}I Miei Ordini | Otello Store{% endblock title %}
+
+{% block content %}
+<div class="row mt-5 mb-5">
+    <div class="col-12">
+        <h2 class="mb-4">Lo Storico dei tuoi Ordini </h2>
+        
+        {% if ordini %}
+            <div class="accordion shadow-sm" id="accordionOrdini">
+                {% for ordine in ordini %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading{{ ordine.id }}">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ ordine.id }}" aria-expanded="false" aria-controls="collapse{{ ordine.id }}">
+                            <strong>Ordine #{{ ordine.id }}</strong> &nbsp;- Effettuato il {{ ordine.data_creazione|date:"d/m/Y" }} &nbsp;|&nbsp; Totale: € {{ ordine.totale }}
+                        </button>
+                    </h2>
+                    <div id="collapse{{ ordine.id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ ordine.id }}" data-bs-parent="#accordionOrdini">
+                        <div class="accordion-body bg-light">
+                            <ul class="list-group">
+                                {% for elemento in ordine.elementi.all %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ elemento.quantita }}x {{ elemento.prodotto.nome|default:"Prodotto rimosso dal catalogo" }}
+                                    <span class="fw-bold">€ {{ elemento.get_totale_riga }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center p-5 shadow-sm">
+                <h4 class="mb-3">Non hai ancora effettuato nessun ordine.</h4>
+                <p>Visita il nostro catalogo per fare il tuo primo acquisto!</p>
+                <a href="{% url 'home' %}" class="btn btn-success mt-3">Vai allo Shop</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}
