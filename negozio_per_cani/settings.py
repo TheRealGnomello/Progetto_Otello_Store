@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'otello_store',
     'crispy_forms',
     'crispy_bootstrap5',
+    'carrello'
 ]
 
 MIDDLEWARE = [
