@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Acquisto Completato | Otello Store{% endblock title %}
+
+{% block content %}
+<div class="row mt-5 justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card shadow-sm border-0 bg-light p-5">
+            <h1 class="display-4 text-success mb-4">Grazie per il tuo ordine🐾!</h1>
+            <h3 class="fw-light mb-4">Il tuo acquisto è stato confermato con successo.</h3>
+
+            <div class="alert alert-success d-inline-block px-5 py-3 mb-4">
+                <h5 class="mb-0">Numero Ordine: <strong>#{{ ordine.id }}</strong></h5>
+                <hr>
+                <p class="mb-0 fs-5">Totale pagato: <strong>€ {{ ordine.totale }}</strong></p>
+            </div>
+
+            <p class="lead text-muted mb-5">
+                Una copia della ricevuta è stata salvata nel tuo profilo.
+
+            <a href="{% url 'home' %}" class="btn btn-warning btn-lg fw-bold shadow-sm px-5">
+                Torna allo Shop
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock content %}
