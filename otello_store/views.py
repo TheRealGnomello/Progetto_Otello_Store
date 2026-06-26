@@ -1,6 +1,6 @@
 from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
-from otello_store.models import Prodotto
+from otello_store.models import Prodotto, Categoria
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from .forms import ClienteSignUpForm
@@ -24,10 +24,22 @@ class HomePageView(ListView):
     context_object_name = 'prodotti'
 
     def get_queryset(self):
-        query = self.request.GET.get('q')
-        if query:
-            return Prodotto.objects.filter(nome__icontains=query)
-        return Prodotto.objects.all()
+        queryset = Prodotto.objects.all()
+
+        categoria_id = self.request.GET.get('categoria')
+        if categoria_id:
+            queryset = queryset.filter(categoria_id=categoria_id)
+
+        query_ricerca = self.request.GET.get('q')
+        if query_ricerca:
+            queryset = queryset.filter(nome__icontains=query_ricerca)
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categorie'] = Categoria.objects.all()
+        return context
 
 
 class ItemDetailView(DetailView):

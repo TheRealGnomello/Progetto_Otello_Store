@@ -19,7 +19,7 @@
     <nav class="navbar navbar-expand-xl navbar-dark bg-success" aria-label="Navigazione principale">
         <div class="container-fluid">
             <div>
-                <a href="#!">
+                <a href="{% url 'home' %}">
                     <div><img src="{% static 'images/LogoV2.jpg' %}" class="img-fluid rounded-pill"
                               alt="Logo Otello Store"></div>
                 </a>
@@ -31,6 +31,25 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a>
 
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Categorie
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="{% url 'home' %}">Tutti i prodotti</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            {% for categoria in categorie %}
+                            <li>
+                                <a class="dropdown-item" href="{% url 'home' %}?categoria={{ categoria.id }}">
+                                    {{ categoria.nome }}
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
                     </li>
                     {% if perms.otello_store.add_prodotto %}
                     <li class="nav-item">
