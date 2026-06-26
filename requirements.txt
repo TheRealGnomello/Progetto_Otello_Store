@@ -1,36 +1,4 @@
-asgiref==3.11.1
-brotlicffi @ file:///C:/miniconda3/conda-bld/brotlicffi_1764961399696/work
-certifi @ file:///C:/Users/task_177936993581101/croot/certifi_1779370320091/work/certifi
-cffi @ file:///C:/miniconda3/conda-bld/cffi_1761832792995/work
-charset-normalizer @ file:///C:/miniconda3/conda-bld/charset-normalizer_1761744960410/work
-crispy-bootstrap5==2026.3
 Django==6.0.5
 django-crispy-forms==2.6
-filelock @ file:///C:/Users/task_176943984631162/croot/filelock_1769440568457/work
-gmpy2 @ file:///C:/miniconda3/conda-bld/gmpy2_1764748183167/work
-idna @ file:///C:/Users/task_178056145740727/croot/idna_1780561529784/work
-Jinja2 @ file:///C:/b/abs_920kup4e6u/croot/jinja2_1741711580669/work
-MarkupSafe @ file:///C:/b/abs_a0ma7ge0jc/croot/markupsafe_1738584052792/work
-mkl-service==2.4.0
-mkl_fft @ file:///C:/Users/dev-admin/mkl/mkl_fft_1730823082242/work
-mkl_random @ file:///C:/Users/dev-admin/mkl/mkl_random_1730822522280/work
-mpmath @ file:///C:/Users/dev-admin/perseverance-python-buildout/croot/mpmath_1699484863771/work
-networkx @ file:///C:/miniconda3/conda-bld/networkx_1765378655825/work
-numpy @ file:///C:/b/abs_0123vcxhf8/croot/numpy_and_numpy_base_1725470331966/work/dist/numpy-2.0.1-cp312-cp312-win_amd64.whl#sha256=e3e9d7fcaa32e9aa86aa46a7191a47fc4c4b35942462bbbedd17c45ef934dccd
-packaging==26.0
-pillow @ file:///C:/b/abs_b50vowcrzo/croot/pillow_1738010273782/work
-pycparser @ file:///C:/Users/task_177495970455161/croot/pycparser_1774959805958/work
-PySocks @ file:///C:/miniconda3/conda-bld/pysocks_1761753030940/work
-PyYAML @ file:///C:/miniconda3/conda-bld/pyyaml_1763465556755/work
-requests @ file:///C:/Users/task_178034872674435/croot/requests_1780348793403/work
-setuptools==82.0.1
-sqlparse==0.5.5
-sympy @ file:///C:/miniconda3/conda-bld/sympy_1764762977930/work
-torch==2.5.1
-torchaudio==2.5.1
-torchvision==0.20.1
-typing_extensions @ file:///C:/b/abs_ecq8gc0vbm/croot/typing_extensions_1756281142218/work
-tzdata==2026.2
-urllib3 @ file:///C:/Users/task_177853580413500/croot/urllib3_1778536213663/work
-wheel==0.46.3
-win_inet_pton @ file:///C:/miniconda3/conda-bld/win_inet_pton_1761746278813/work
+crispy-bootstrap5==2026.3
+Pillow
