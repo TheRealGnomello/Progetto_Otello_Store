@@ -16,27 +16,211 @@
     }
   },
   {
-    "model": "otello_store.prodotto",
-      "pk": 1,
-      "fields": {
-          "nome":"Crocchette con pollo",
-          "descrizione": "Gustose crocchette contenenti pollo di primissima qualità!",
-          "prezzo": 15.99,
-          "disponibile": true,
-          "categoria": 1
-      }
-
+    "model": "otello_store.categoria",
+    "pk": 3,
+    "fields": {
+      "nome": "Cucce",
+      "descrizione": "Qui troverai diversi oggetti per garantire il miglior comfort possibile ai tuoi cani "
+    }
   },
-    {
+  {
+    "model": "otello_store.categoria",
+    "pk": 4,
+    "fields": {
+      "nome": "Accessori",
+      "descrizione": "Qui troverai diversi oggetti utili per la vita di tutti i giorni"
+    }
+  },
+  {
     "model": "otello_store.prodotto",
-      "pk": 2,
-      "fields": {
-          "nome":"Pallina rimbalzante",
-          "descrizione": "Divertente e sicura pallina per il tuo amico a quattro zampe",
-          "prezzo": 7.99,
-          "disponibile": true,
-          "categoria": 2
-      }
+    "pk": 1,
+    "fields": {
+      "nome": "Crocchette con pollo",
+      "descrizione": "Gustose crocchette contenenti pollo di primissima qualità!",
+      "prezzo": 15.99,
+      "disponibile": true,
+      "categoria": 1,
+      "immagine": "prodotti/crocchette.webp"
+    }
+  },
 
+  {
+    "model": "otello_store.prodotto",
+    "pk": 2,
+    "fields": {
+      "nome": "Pallina rimbalzante",
+      "descrizione": "Divertente e sicura pallina per il tuo amico a quattro zampe",
+      "prezzo": 7.99,
+      "disponibile": true,
+      "categoria": 2,
+      "immagine": "prodotti/pallina.webp"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 3,
+    "fields": {
+      "nome": "Cibo Umido",
+      "descrizione": "saporito mix di carne e verdure ideale per la dieta del tuo cane!",
+      "prezzo": 7.99,
+      "disponibile": true,
+      "categoria": 1,
+      "immagine": "prodotti/cibo_umido.avif"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 4,
+    "fields": {
+      "nome": "Biscottini",
+      "descrizione": "Biscotti a forma di osso di alta qualità!",
+      "prezzo": 10.39,
+      "disponibile": true,
+      "categoria": 1,
+      "immagine": "prodotti/biscottini.avif"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 5,
+    "fields": {
+      "nome": "Cuccia da Esterno",
+      "descrizione": "Spaziosa e comoda cuccia adatta per il giardino",
+      "prezzo": 50.00,
+      "disponibile": true,
+      "categoria": 3,
+      "immagine": "prodotti/cuccia_esterno.jpg"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 6,
+    "fields": {
+      "nome": "Kong",
+      "descrizione": "Simpatico giocattolo ideale per stimolare la mente del cane",
+      "prezzo": 8.49,
+      "disponibile": true,
+      "categoria": 2,
+      "immagine": "prodotti/kong.jpg"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 7,
+    "fields": {
+      "nome": "Peluche",
+      "descrizione": "Morbido e resistente peluche adatto per i cani di tutte le taglie",
+      "prezzo": 12.49,
+      "disponibile": true,
+      "categoria": 2,
+      "immagine": "prodotti/peluche.jpg"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 8,
+    "fields": {
+      "nome": "Cuccia Aperta S",
+      "descrizione": "Cuccia aperta ideale per cani di piccola taglia",
+      "prezzo": 26.50,
+      "disponibile": true,
+      "categoria": 3,
+      "immagine": "prodotti/cuccia_aperta.avif"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 9,
+    "fields": {
+      "nome": "Cuccia Aperta M-L",
+      "descrizione": "Cuccia aperta ideale per cani di media e grande taglia",
+      "prezzo": 35.50,
+      "disponibile": true,
+      "categoria": 3,
+      "immagine": "prodotti/cuccia_apertaL.avif"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 10,
+    "fields": {
+      "nome": "Trasportino",
+      "descrizione": "Comodo ed elegante trasportino per cani di piccola taglia",
+      "prezzo": 22.20,
+      "disponibile": true,
+      "categoria": 4,
+      "immagine": "prodotti/trasportino_borsa.avif"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 11,
+    "fields": {
+      "nome": "Guinzaglio allungabile",
+      "descrizione": "Guinzaglio allungabile fino a 10 metri",
+      "prezzo": 9.90,
+      "disponibile": true,
+      "categoria": 4,
+      "immagine": "prodotti/guinzaglio_allungabile.jpg"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 12,
+    "fields": {
+      "nome": "Pettorina",
+      "descrizione": "Comoda pettorina per un miglior comfort",
+      "prezzo": 9.90,
+      "disponibile": true,
+      "categoria": 4,
+      "immagine": "prodotti/pettorina.jpg"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 13,
+    "fields": {
+      "nome": "Cibo in scatola",
+      "descrizione": "Comodo e saporito cibo in scatola",
+      "prezzo": 3.90,
+      "disponibile": true,
+      "categoria": 1,
+      "immagine": "prodotti/cibo_in_scatola.avif"
+    }
+  },
+  {
+    "model": "otello_store.prodotto",
+    "pk": 14,
+    "fields": {
+      "nome": "Corda",
+      "descrizione": "Corda resistente per divertire i nostri amici a quattro zampe",
+      "prezzo": 5.90,
+      "disponibile": true,
+      "categoria": 2,
+      "immagine": "prodotti/corda.avif"
+    }
+  },
+   {
+    "model": "otello_store.prodotto",
+    "pk": 15,
+    "fields": {
+      "nome": "Divanetto per cani",
+      "descrizione": "Per un relax a  5 stelle per il tuo cane",
+      "prezzo": 49.90,
+      "disponibile": true,
+      "categoria": 3,
+      "immagine": "prodotti/divano_cane.jpg"
+    }
+  }, {
+    "model": "otello_store.prodotto",
+    "pk": 16,
+    "fields": {
+      "nome": "Ciotola",
+      "descrizione": "Ciotola capiente per acqua e cibo",
+      "prezzo": 6.90,
+      "disponibile": true,
+      "categoria": 4,
+      "immagine": "prodotti/ciotola.jpg"
+    }
   }
 ]
